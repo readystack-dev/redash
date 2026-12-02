@@ -1,4 +1,4 @@
-# Provenance — Redash (`v26.9.0-CE-ubuntu24.04-r9`)
+# Provenance — Redash (`v26.9.0-CE-ubuntu24.04-r10`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-python`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795644299` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796162370` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/redash:v26.9.0-CE-ubuntu24.04-r9` — index digest `sha256:87904485d84d7510db37c4a2d9536c1fc5b3bf5462e3307f0aaa66c19a02f8ee` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:be72659ca516427f35f270ae1a6217a822bbb0a0b9bf3c501d6eba772651e154` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/redash:v26.9.0-CE-ubuntu24.04-r10` — index digest `sha256:a022745025528b703eb43503212c257285ab3e11b911a3aa11d97f7277a8dde6` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:b6369e4e35fe97d1d3d08eea5e3397c56f9b542d513f5c3e77905d126d883e27` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/redash:v26.9.0-CE-ubuntu24.04-r9`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/redash:v26.9.0-CE-ubuntu24.04-r10`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r9.trail.json`, published beside this archive and signed with the release key (`ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r9.trail.json.sigstore`), and readable at https://readystack.dev/products/redash/trail/v26.9.0-CE-ubuntu24.04-r9.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.trail.json`, published beside this archive and signed with the release key (`ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.trail.json.sigstore`), and readable at https://readystack.dev/products/redash/trail/v26.9.0-CE-ubuntu24.04-r10.
 
