@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:b6369e4e35fe97d1d3d08eea5e3397c56f9b542d513f5c3e77905d126d883e27
-config_digest=sha256:119cdb96cf062a5654d0f17af872f5fa7ffa293b0d5574c3706f6ea02d2ea1a4
-tag=readystack/redash:v26.9.0-CE-ubuntu24.04-r10
+image_manifest_digest=sha256:8245028674574d9429be17d8b857cb9ae7c28c24c35b0f70c4655c3d91af04cd
+config_digest=sha256:fbf26ee5617661bea516abdd3b6fa95f21275c0245130ba2f24e7ee064f6f32e
+tag=readystack/redash:v26.9.0-CE-ubuntu24.04-r11
 probe_port=5000
 probe_path=/ping
 probe_timeout=300

@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "redash",
-  "image": "readystack/redash:v26.9.0-CE-ubuntu24.04-r10",
+  "image": "readystack/redash:v26.9.0-CE-ubuntu24.04-r11",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/getredash/redash",
@@ -15,8 +15,8 @@
     },
     "_source_note": "BSD-2 tag v26.9.0. Python >=3.13,<3.14 (pyproject). Deps via poetry export --only main -> pip into /opt/venv (poetry stays in the BUILDER's system site-packages, never the runtime). Frontend: client/dist NOT shipped in the tag -> node:18 throwaway stage (yarn 1.22 frozen; NODE_OPTIONS=--openssl-legacy-provider is set by upstream's own build script for old-webpack md4 on OpenSSL 3); runtime serves the static dist, NO node. RQ (not celery): worker with no args listens on all 6 queues \u2014 AIO-friendly. CVE CAUTION (recon): the ORM cluster (SQLAlchemy 1.3.24, flask-sqlalchemy 2.5.1) is pinned by upstream design (1.3->1.4 is breaking) \u2014 grind around it via constraints.txt floors on the safe deps (urllib3/redis/sentry-sdk/etc), never through it.",
     "builder_image": "ubuntu:24.04",
-    "source_date_epoch": 1796162370,
-    "source_date_epoch_provenance": "the time release v26.9.0-CE-ubuntu24.04-r10 was cut (2026-12-01T21:59:30Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 42fdf9d4a0fd, dated 2026-09-24T10:35:12Z (source.commit_epoch).",
+    "source_date_epoch": 1796335234,
+    "source_date_epoch_provenance": "the time release v26.9.0-CE-ubuntu24.04-r11 was cut (2026-12-03T22:00:34Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 42fdf9d4a0fd, dated 2026-09-24T10:35:12Z (source.commit_epoch).",
     "commit": "42fdf9d4a0fdb83841130ab78f69899a224f281b",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1790246112

@@ -6,13 +6,13 @@
 
 # Redash: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/redash:v26.9.0-CE-ubuntu24.04-r10`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/redash:v26.9.0-CE-ubuntu24.04-r11`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v26.9.0-CE-ubuntu24.04-r10](https://github.com/readystack-dev/redash/releases/tag/v26.9.0-CE-ubuntu24.04-r10)
-- Image: [`docker.io/readystack/redash:v26.9.0-CE-ubuntu24.04-r10`](https://hub.docker.com/r/readystack/redash/tags), manifest digest `sha256:b6369e4e35fe97d1d3d08eea5e3397c56f9b542d513f5c3e77905d126d883e27`
+- Release: [v26.9.0-CE-ubuntu24.04-r11](https://github.com/readystack-dev/redash/releases/tag/v26.9.0-CE-ubuntu24.04-r11)
+- Image: [`docker.io/readystack/redash:v26.9.0-CE-ubuntu24.04-r11`](https://hub.docker.com/r/readystack/redash/tags), manifest digest `sha256:8245028674574d9429be17d8b857cb9ae7c28c24c35b0f70c4655c3d91af04cd`
 - Product page: https://readystack.dev/products/redash
 - Source and build recipe: https://readystack.dev/products/redash/recipe
-- Build trail: https://readystack.dev/products/redash/trail/v26.9.0-CE-ubuntu24.04-r10
+- Build trail: https://readystack.dev/products/redash/trail/v26.9.0-CE-ubuntu24.04-r11
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=redash
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/getredash/redash
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-01 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 29 packages with copyleft licences (GPL, LGPL, MPL), 28 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`redash`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-01; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/redash.
@@ -45,7 +45,7 @@ Redash is distributed under its upstream licence (BSD-2-Clause); the kit contain
 
 ## Download
 
-From the [v26.9.0-CE-ubuntu24.04-r10 release](https://github.com/readystack-dev/redash/releases/tag/v26.9.0-CE-ubuntu24.04-r10): `ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.tar.gz` (689.7 MB), SHA-256 `79382e0075f789a3c9a7e2a35bf0ee9af6aa53adf1dc2ade72df898c45643658`.
+From the [v26.9.0-CE-ubuntu24.04-r11 release](https://github.com/readystack-dev/redash/releases/tag/v26.9.0-CE-ubuntu24.04-r11): `ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.tar.gz` (687.6 MB), SHA-256 `776e937b64092113d9f5ead67cc5e3870ae432da03fdcf22bf92eaffacf4d844`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.rebuild.json.sigstore ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.rebuild.json
+  --bundle ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.rebuild.json.sigstore ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.tar.gz
-cd v26.9.0-CE-ubuntu24.04-r10
+tar -xpzf ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.tar.gz
+cd v26.9.0-CE-ubuntu24.04-r11
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r10.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
