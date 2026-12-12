@@ -1,6 +1,6 @@
-# Build kit for `readystack/redash:v26.9.0-CE-ubuntu24.04-r11`
+# Build kit for `readystack/redash:v26.9.0-CE-ubuntu24.04-r12`
 
-This archive rebuilds the linux/amd64 image `readystack/redash:v26.9.0-CE-ubuntu24.04-r11` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:8245028674574d9429be17d8b857cb9ae7c28c24c35b0f70c4655c3d91af04cd` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/redash:v26.9.0-CE-ubuntu24.04-r12` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:c3665c1035623c8651a16db77f28217a350ec1af25b5b9e441d9f23a0e29656a` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/redash; the product page is https://readystack.dev/products/redash.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.tar.gz    # -p keeps each file's mode
-cd v26.9.0-CE-ubuntu24.04-r11
+tar -xpzf ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r12.tar.gz    # -p keeps each file's mode
+cd v26.9.0-CE-ubuntu24.04-r12
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.rebuild.json.sigstore https://readystack.dev/api/kit/redash/v26.9.0-CE-ubuntu24.04-r11/files/ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r11.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r12.rebuild.json.sigstore https://readystack.dev/api/kit/redash/v26.9.0-CE-ubuntu24.04-r12/files/ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r12.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-redash-v26.9.0-CE-ubuntu24.04-r12.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

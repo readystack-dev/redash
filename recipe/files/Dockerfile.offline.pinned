@@ -2,7 +2,7 @@
 # CPython 3.13.18 COMPILED HERE, offline (--network=none), from python.org's tarball (sha256 re-checked) and
 # the vendored build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries.
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
-ARG SOURCE_DATE_EPOCH=1796335234
+ARG SOURCE_DATE_EPOCH=1797055476
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/redash-src/python/debs/ /tmp/cpython-debs/
 COPY vendored/redash-src/python/Python-3.13.18.tar.xz /tmp/Python-3.13.18.tar.xz
@@ -49,11 +49,11 @@ RUN set -eu; rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/p
 # ---- rs-probe: the HTTP probe the build's health check and doc probes run (standard library only, from the kit's
 #      rs-probe.go; the image has no curl). The Go image is the newest patch of gen_dockerfile.RS_PROBE_BUILDER's
 #      line, as a chiselled Python kit's builder has no Go.
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_rs_probe
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796335234
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797055476
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 
 # ---- rootfs: the chiselled Ubuntu 24.04 runtime (vendored/chisel, cut by Dockerfile.vendor's chiselcut stage from
@@ -61,7 +61,7 @@ RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 #      Only /rootfs reaches the image. The cut's own dynamic loader, under chroot, must load every ELF file of the
 #      trees (gen_dockerfile.chisel_load_check): a library the slices miss fails the build, not the first start.
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796335234
+ARG SOURCE_DATE_EPOCH=1797055476
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'redash:x:1000:999::/home/redash:/bin/sh\n' >> /rootfs/etc/passwd && \
     printf 'redash:x:999:\n' >> /rootfs/etc/group && \
@@ -93,7 +93,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796335234
+ARG SOURCE_DATE_EPOCH=1797055476
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 REDASH_VERSION_CHECK=false
 WORKDIR /app
@@ -104,7 +104,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint-aio.sh"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="Redash"
-LABEL org.opencontainers.image.version="v26.9.0-CE-ubuntu24.04-r11"
+LABEL org.opencontainers.image.version="v26.9.0-CE-ubuntu24.04-r12"
 LABEL org.opencontainers.image.licenses="BSD-2-Clause"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/redash"
 LABEL org.opencontainers.image.description="Redash — the BSD-licensed open-source data visualization and dashboarding platform (Flask + RQ)."
